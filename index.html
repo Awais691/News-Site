@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NewsAPI - News Portal</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 20px; background: #f4f4f4; }
+    h1 { text-align: center; }
+    .controls { text-align: center; margin: 20px 0; }
+    input { padding: 8px; width: 250px; }
+    button { padding: 8px 12px; margin: 5px; border: none; border-radius: 4px; cursor: pointer; }
+    button:hover { background: #ddd; }
+    .news-container { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
+    .news-card { background: white; padding: 15px; border-radius: 8px; box-shadow: 0 2px 6px rgba(0,0,0,0.1); }
+    .news-card img { width: 100%; border-radius: 8px; }
+    .news-card h3 { margin: 10px 0; font-size: 18px; }
+    .news-card p { font-size: 14px; color: #555; }
+    .news-card a { display: inline-block; margin-top: 10px; color: blue; text-decoration: none; }
+  </style>
+</head>
+<body>
+  <h1>📰 News Portal</h1>
+
+  <div class="controls">
+    <!-- Search -->
+    <input type="text" id="searchInput" placeholder="Search news...">
+    <button onclick="searchNews()">Search</button>
+    <br><br>
+    <!-- Categories -->
+    <button onclick="getCategory('business')">Business</button>
+    <button onclick="getCategory('sports')">Sports</button>
+    <button onclick="getCategory('technology')">Technology</button>
+    <button onclick="getCategory('entertainment')">Entertainment</button>
+    <button onclick="getCategory('health')">Health</button>
+    <button onclick="fetchNews()">Top Headlines</button>
+  </div>
+
+  <div class="news-container" id="news-container"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
